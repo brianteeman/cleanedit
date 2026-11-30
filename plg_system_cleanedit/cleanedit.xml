@@ -9,7 +9,7 @@
     <license>GNU General Public License version 3</license>
     <version>2.0.0</version>
     <description>PLG_SYSTEM_CLEANEDIT_XML_DESCRIPTION</description>
-    <namespace path="src">Joomla\\Plugin\\System\\CleanEdit</namespace>
+    <namespace path="src">Joomla\Plugin\System\CleanEdit</namespace>
     <files>
         <folder plugin="cleanedit">services</folder>
         <folder>src</folder>
