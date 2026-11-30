@@ -8,13 +8,14 @@
  * @license     GNU General Public License version 3; see LICENSE
  */
 
-\\defined('_JEXEC') or die;
+namespace Joomla\Plugin\System\CleanEdit\Extension;
 
-namespace Joomla\\Plugin\\System\\CleanEdit\\Extension;
+\defined('_JEXEC') or die;
 
-use Joomla\\CMS\\Application\\CMSApplicationInterface;
-use Joomla\\CMS\\Plugin\\CMSPlugin;
-use Joomla\\Event\\SubscriberInterface;
+use Joomla\CMS\Application\CMSApplicationInterface;
+use Joomla\CMS\Input\Input;
+use Joomla\CMS\Plugin\CMSPlugin;
+use Joomla\Event\SubscriberInterface;
 
 /**
  * Clean Edit system plugin.
@@ -53,7 +54,7 @@ final class CleanEdit extends CMSPlugin implements SubscriberInterface
             return;
         }
 
-        $input = $app->getInput();
+        $input  = $app->getInput();
         $option = $input->getCmd('option');
 
         // Article editing.
@@ -70,7 +71,7 @@ final class CleanEdit extends CMSPlugin implements SubscriberInterface
     /**
      * Apply the selected template and optional component layout.
      */
-    private function applyEditingSettings($input): void
+    private function applyEditingSettings(Input $input): void
     {
         $input->set('templateStyle', (int) $this->params->get('edittemplateid', 0));
 
