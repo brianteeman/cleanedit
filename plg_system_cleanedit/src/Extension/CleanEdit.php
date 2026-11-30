@@ -10,12 +10,12 @@
 
 namespace Joomla\Plugin\System\CleanEdit\Extension;
 
-\defined('_JEXEC') or die;
-
 use Joomla\CMS\Application\CMSApplicationInterface;
 use Joomla\CMS\Input\Input;
 use Joomla\CMS\Plugin\CMSPlugin;
 use Joomla\Event\SubscriberInterface;
+
+\defined('_JEXEC') or die;
 
 /**
  * Clean Edit system plugin.
