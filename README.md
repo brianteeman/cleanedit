@@ -40,19 +40,41 @@ The plugin registers its update site in the installation manifest. Joomla checks
 
 The ZIP attached to a release is the Joomla installation package. The automatically generated GitHub source archives are not installable plugin packages.
 
+The plugin's update server URL is retained from the previous version:
+
+`https://raw.githubusercontent.com/brianteeman/cleanedit/main/update/manifest.xml`
+
+This allows existing installations to continue checking for updates without having to remove and reinstall the update site.
+
 ## Building a New Release
 
 Releases are built and published by the GitHub Actions workflow [Build and publish plugin release](.github/workflows/release.yml).
 
 For each new release:
 
-1. Make and test changes on a development branch.
+1. Make and test the changes on a development branch.
 2. Merge the changes into `main`.
 3. Update the extension version in both places:
    - `plg_system_cleanedit/cleanedit.xml` — the plugin manifest's `<version>` value.
    - `update.xml` — the `<version>` value inside the update entry.
 4. Commit and push those version changes to `main`.
-5. Create a Git tag using the same version, prefixed with `v`, for example `v2.0.0`.
-6. Push the tag. GitHub Actions builds `plg_system_cleanedit.zip` and attaches it to the matching GitHub Release.
+5. Create a Git tag using the same version, prefixed with `v`. For example, for version `2.1.0`:
 
-Check the workflow run under **Actions** and verify that the release contains `plg_system_cleanedit.zip`.
+   ```bash
+   git checkout main
+   git pull
+   git tag v2.1.0
+   git push origin v2.1.0
+   ```
+
+6. GitHub Actions runs automatically when the tag is pushed. It checks out the tagged source, builds `plg_system_cleanedit.zip`, and attaches the package to the matching GitHub Release. If the release does not already exist, the workflow creates it with a title in the format **Clean Edit Plugin v2.1.0**, using the actual tag name in place of `v2.1.0`.
+
+### Manual release steps
+
+No manual ZIP creation or upload is normally required. Check the workflow run under the repository's **Actions** tab and confirm it completes successfully. Then check the matching release under **Releases** and verify that it contains `plg_system_cleanedit.zip`.
+
+If a GitHub Release was created manually before the workflow ran, the workflow uploads the package to that existing release and replaces an asset with the same filename if necessary.
+
+To run the workflow manually (for example, to retry packaging an existing tag), open **Actions → Build and publish plugin release → Run workflow**, enter the tag (such as `v2.1.0`), and start the run. The tag must already exist and point to the source you want to package.
+
+After publishing, Joomla can discover the new version through its extension update check. The update XML uses the latest GitHub Release download URL, so keep the manifest version, update XML version, and release tag in sync.
