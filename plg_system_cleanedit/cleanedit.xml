@@ -31,7 +31,7 @@
                     label="PLG_SYSTEM_CLEANEDIT_MODE_LABEL"
                     default="1"
                     filter="integer"
-                >
+                     >
                     <option value="0">PLG_SYSTEM_CLEANEDIT_TEMPLATE</option>
                     <option value="1">PLG_SYSTEM_CLEANEDIT_FULL</option>
                 </field>
@@ -40,7 +40,7 @@
                     type="templatestyle"
                     label="PLG_SYSTEM_CLEANEDIT_EDIT_STYLE_ID_LABEL"
                     client="site"
-                >
+                    >
                     <option value="">JOPTION_USE_DEFAULT</option>
                 </field>
             </fieldset>
