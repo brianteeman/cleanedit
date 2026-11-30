@@ -19,7 +19,7 @@
         <language tag="en-GB">language/en-GB/plg_system_cleanedit.sys.ini</language>
     </languages>
     <updateservers>
-        <server type="extension" name="Clean Edit Updates">https://raw.githubusercontent.com/brianteeman/cleanedit/main/update.xml</server>
+        <server type="extension" priority="1" name="Clean Edit Plugin Update Site">https://raw.githubusercontent.com/brianteeman/cleanedit/main/update/manifest.xml</server>
     </updateservers>
     <config>
         <fields name="params">
